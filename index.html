@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover,user-scalable=no"/>
+  <title>Floating Clock Pro</title>
+  <meta name="theme-color" content="#000000"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Clock Pro"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="assets/icon-192.png"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="noise"></div>
+<div class="scanline"></div>
+
+<main class="clock-card" id="clockCard">
+  <div class="top-label">◈ FLOATING CLOCK PRO ◈</div>
+
+  <div class="time-wrap">
+    <div class="time-glow" id="timeGlow">00:00:00</div>
+    <div class="time" id="time">00:00:00</div>
+    <div class="ms" id="ms">.000</div>
+  </div>
+
+  <div class="date" id="date">2026.01.01 Thu</div>
+
+  <div class="progress-wrap">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="status" id="status">⟳ syncing...</div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

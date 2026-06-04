@@ -1,0 +1,170 @@
+:root{
+  --bg:#000000;
+  --panel:rgba(12,12,20,.72);
+  --cyan:#00d9ff;
+  --pink:#ff006e;
+  --text:#f3f7ff;
+  --dim:#7d86a3;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:black;
+  font-family:"SF Mono","Courier New",monospace;
+}
+
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at top,#09121d 0%,#000 60%);
+}
+
+.clock-card{
+  position:relative;
+  width:min(92vw,580px);
+  padding:32px;
+  border-radius:28px;
+  overflow:hidden;
+  background:var(--panel);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 0 40px rgba(0,217,255,.18),0 0 80px rgba(255,0,110,.12);
+  animation:pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.01)}
+  100%{transform:scale(1)}
+}
+
+.top-label{
+  text-align:center;
+  color:#667;
+  letter-spacing:4px;
+  font-size:12px;
+  margin-bottom:26px;
+}
+
+.time-wrap{
+  position:relative;
+  text-align:center;
+}
+
+.time,.time-glow{
+  font-size:clamp(48px,13vw,108px);
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.time{
+  position:relative;
+  z-index:2;
+  color:var(--text);
+}
+
+.time-glow{
+  position:absolute;
+  inset:0;
+  color:var(--cyan);
+  filter:blur(18px);
+  opacity:.45;
+  z-index:1;
+}
+
+.ms{
+  margin-top:10px;
+  color:var(--cyan);
+  font-size:clamp(20px,6vw,42px);
+  font-weight:700;
+  text-shadow:0 0 12px rgba(0,217,255,.8);
+}
+
+.date{
+  margin-top:26px;
+  text-align:center;
+  color:var(--dim);
+  font-size:15px;
+  letter-spacing:2px;
+}
+
+.progress-wrap{
+  margin-top:26px;
+  width:100%;
+  height:6px;
+  border-radius:999px;
+  overflow:hidden;
+  background:#121828;
+}
+
+.progress{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--pink));
+  box-shadow:0 0 12px rgba(0,217,255,.9);
+}
+
+.status{
+  margin-top:18px;
+  text-align:center;
+  font-size:12px;
+  color:#67d48f;
+}
+
+.noise{
+  position:fixed;
+  inset:0;
+  opacity:.04;
+  background-image:url("assets/bg-noise.png");
+  pointer-events:none;
+}
+
+.scanline{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,.02),
+      rgba(255,255,255,.02) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+  animation:scan 8s linear infinite;
+}
+
+@keyframes scan{
+  from{transform:translateY(-100%)}
+  to{transform:translateY(100%)}
+}
+
+.compact .clock-card{
+  width:320px;
+  padding:20px;
+}
+
+.compact .date,
+.compact .status,
+.compact .top-label,
+.compact .progress-wrap{
+  display:none;
+}
+
+.compact .time{
+  font-size:56px;
+}
+
+.compact .ms{
+  font-size:22px;
+}
